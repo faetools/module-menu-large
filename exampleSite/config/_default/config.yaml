@@ -4,6 +4,7 @@ module:
     - path: github.com/faetools/module-menu-large
     - path: github.com/faetools/module-css-bundler
     - path: github.com/faetools/font-google-roboto
+    - path: github.com/faetools/font-font-awesome
 build:
   writeStats: true
 languages:

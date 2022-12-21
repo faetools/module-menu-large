@@ -1,0 +1,240 @@
+
+
+{{/*  <button class="menu-toggle dashicons-before dashicons-menu" aria-expanded="false" aria-pressed="false" id="genesis-mobile-nav-primary">Menu</button>  */}}
+
+
+<label
+	class="menu-toggle dashicons-before dashicons-menu"
+	for="menu-toggler"
+	aria-label="Toggle navigation">
+	{{/*  icon  */}}
+	<i class="fa-solid fa-bars"></i>
+	<span>toggle navigation</span>
+</label>
+<input type="checkbox" id="menu-toggler" />
+
+
+{{- /* Begin Menu */ -}}
+<div class="menu">
+	my menu
+	{{ $currentPage := . }}
+	<ul>
+		{{ range .Site.Menus.main }}
+		<li>
+			{{ $isActive := or ($currentPage.IsMenuCurrent "main" .) ($currentPage.HasMenuCurrent "main" .) }}
+			<a class="{{ if $isActive }}active{{ end }}" href="{{ .URL }}">{{ .Name }}</a>
+		</li>
+		{{ end }}
+	</ul>
+</div>
+
+<hr>
+
+{{ with .Site.Menus.main }} {{ $currentPage := . }}
+
+<nav class="nav-primary" aria-label="Main" id="genesis-nav-primary">
+	<div class="wrap">
+		<ul id="menu-main-menu" class="menu genesis-nav-menu menu-primary js-superfish">
+			{{ range . }}
+			<li>
+				<a href="{{.URL }}">
+					<span>{{ .Name }}</span>
+					{{ with .Post }}
+					<span class="description">{{ . }}</span>
+					{{ end }}
+				</a>
+				{{ with .Children }}
+				<ul class="sub-menu">
+					{{ range . }}
+					<li>
+						<a href="{{.URL }}">
+							<span>{{ .Name }}</span>
+							{{ with .Post }}
+							<span class="description">{{ . }}</span>
+							{{ end }}
+						</a>
+					</li>
+					{{ end }}
+				</ul>
+				{{ end }}
+			</li>
+			{{ end }}
+			<li id="menu-item-702" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-702">
+				<a href="https://www.authenticgermanlearning.com/start-learning-german/">
+					<span>Start Here</span>
+					<span class="description">Go Here First</span>
+				</a>
+				<ul class="sub-menu">
+					<li id="menu-item-703" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-703">
+						<a href="https://www.authenticgermanlearning.com/how-to-learn-german/"><span>How to learn German</span></a>
+						<ul class="sub-menu">
+							<li id="menu-item-1139" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1139">
+								<a href="https://www.authenticgermanlearning.com/how-to-learn-german/natural-approach-to-language-learning/"><span>The Natural Method</span></a>
+							</li>
+							<li id="menu-item-44251" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-44251">
+								<a href="https://www.authenticgermanlearning.com/how-to-learn-german/german-words/"><span>How to learn German words</span></a>
+							</li>
+							<li id="menu-item-706" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-706">
+								<a href="https://www.authenticgermanlearning.com/how-to-learn-german/german-grammar/"><span>How to learn German grammar</span></a>
+							</li>
+						</ul>
+					</li>
+					<li id="menu-item-704" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-704">
+						<a href="https://www.authenticgermanlearning.com/?page_id=626"><span>Success Stories</span></a>
+					</li>
+				</ul>
+			</li>
+			<li id="menu-item-708" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-708">
+				<a href="https://www.authenticgermanlearning.com/about/">
+					<span>About</span>
+					<span class="description">The Mission</span>
+				</a>
+			</li>
+			<li id="menu-item-709" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-709">
+				<a href="https://www.authenticgermanlearning.com/connect/">
+					<span>Connect</span>
+					<span class="description">Social Media</span>
+				</a>
+				<ul class="sub-menu">
+					<li id="menu-item-710" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-710">
+						<a target="_blank" rel="noopener" href="https://www.instagram.com/authenticgermanlearning/"><span>Instagram</span></a>
+					</li>
+					<li id="menu-item-42854" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-42854">
+						<a target="_blank" rel="noopener" href="https://www.youtube.com/c/AuthenticGermanLearning?sub_confirmation=1"><span>YouTube</span></a>
+					</li>
+					<li id="menu-item-714" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-714">
+						<a href="https://www.authenticgermanlearning.com/connect/facebook/"><span>Facebook</span></a>
+					</li>
+					<li id="menu-item-715" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-715">
+						<a target="_blank" rel="noopener" href="https://twitter.com/AuthGerLearning/"><span>Twitter</span></a>
+					</li>
+					<li id="menu-item-716" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-716">
+						<a href="https://www.authenticgermanlearning.com/connect/whatsapp/"><span>WhatsApp</span></a>
+					</li>
+					<li id="menu-item-1376" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1376">
+						<a target="_blank" rel="noopener" href="https://www.pinterest.de/authenticgermanlearning/"><span>Pinterest</span></a>
+					</li>
+					<li id="menu-item-1141" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1141">
+						<a href="https://www.authenticgermanlearning.com/faq/contact/"><span>Contact</span></a>
+					</li>
+				</ul>
+			</li>
+			<li id="menu-item-717" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-717">
+				<a href="https://www.authenticgermanlearning.com/resources/">
+					<span>Resources</span>
+					<span class="description">Learning Materials</span>
+				</a>
+				<ul class="sub-menu">
+					<li id="menu-item-1359" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1359">
+						<a href="https://www.authenticgermanlearning.com/how-to-learn-german/german-words/"><span>How to learn German words</span></a>
+					</li>
+					<li id="menu-item-1358" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1358">
+						<a href="https://www.authenticgermanlearning.com/how-to-learn-german/german-grammar/"><span>How to learn German grammar</span></a>
+					</li>
+					<li id="menu-item-1357" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1357">
+						<a href="https://www.authenticgermanlearning.com/personal-development/"><span>Personal Development</span></a>
+					</li>
+					<li id="menu-item-1356" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1356">
+						<a href="https://www.authenticgermanlearning.com/how-to-learn-german/german-exam-help/"><span>German Exam Help</span></a>
+					</li>
+				</ul>
+			</li>
+			<li id="menu-item-723" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-723">
+				<a href="https://www.authenticgermanlearning.com/blog/">
+					<span>Blog</span>
+					<span class="description">Recent Content</span>
+				</a>
+				<ul class="sub-menu">
+					<li id="menu-item-1365" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-1365">
+						<a href="https://www.authenticgermanlearning.com/category/media/german-videos/"><span>Recent Videos</span></a>
+					</li>
+					<li id="menu-item-42554" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-42554">
+						<a href="https://www.authenticgermanlearning.com/category/media/audio/"><span>Recent Audio</span></a>
+					</li>
+					<li id="menu-item-43413" class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-43413">
+						<a href="https://www.authenticgermanlearning.com/category/media/texts/"><span>Recent Articles</span></a>
+					</li>
+				</ul>
+			</li>
+			<li id="menu-item-724" class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-654 current_page_item menu-item-has-children menu-item-724">
+				<a href="https://www.authenticgermanlearning.com/shop/" aria-current="page">
+					<span>Shop</span>
+					<span class="description">Products</span>
+				</a>
+				<ul class="sub-menu">
+					<li id="menu-item-1371" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1371">
+						<a target="_blank" rel="noopener" href="https://academy.authenticgermanlearning.com/join/?lang=en&#038;utm_medium=website_main&#038;utm_source=menu_main&#038;utm_campaign=shop&#038;utm_content=en"><span>German Learning Academy</span></a>
+					</li>
+					<li id="menu-item-1372" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1372">
+						<a target="_blank" rel="noopener" href="https://academy.authenticgermanlearning.com/product/the-awful-german-language-bundle/?lang=en&#038;utm_medium=website_main&#038;utm_source=menu_main&#038;utm_campaign=shop&#038;utm_content=en"><span>Learn Grammar with Humor</span></a>
+					</li>
+					<li id="menu-item-44202" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-44202">
+						<a target="_blank" rel="noopener" href="https://academy.authenticgermanlearning.com/personal-german-lessons-academy-landing/?lang=en&#038;utm_medium=website_main&#038;utm_source=menu_main&#038;utm_campaign=shop&#038;utm_content=en"><span>Personal German Lessons via Skype</span></a>
+					</li>
+					<li id="menu-item-1370" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1370">
+						<a target="_blank" rel="noopener" href="https://academy.authenticgermanlearning.com/donate/?lang=en&#038;utm_medium=website_main&#038;utm_source=menu_main&#038;utm_campaign=shop&#038;utm_content=en"><span>Donate</span></a>
+					</li>
+				</ul>
+			</li>
+			<li id="menu-item-725" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-725">
+				<a href="https://www.authenticgermanlearning.com/faq/">
+					<span>FAQ</span>
+					<span class="description">Get Answers</span>
+				</a>
+				<ul class="sub-menu">
+					<li id="menu-item-44253" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-44253">
+						<a href="https://www.authenticgermanlearning.com/start-learning-german/"><span>How do I start?</span></a>
+					</li>
+					<li id="menu-item-42742" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-42742">
+						<a href="https://www.authenticgermanlearning.com/how-to-learn-german/"><span>How do I learn German?</span></a>
+					</li>
+					<li id="menu-item-44252" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-44252">
+						<a href="https://www.authenticgermanlearning.com/how-to-learn-german/german-words/"><span>How do I learn German words?</span></a>
+					</li>
+					<li id="menu-item-44254" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-44254">
+						<a href="https://www.authenticgermanlearning.com/how-to-learn-german/natural-approach-to-language-learning/"><span>What is the Natural Approach?</span></a>
+					</li>
+				</ul>
+			</li>
+			<li id="menu-item-wpml-ls-32-en" class="menu-item wpml-ls-slot-32 wpml-ls-item wpml-ls-item-en wpml-ls-current-language wpml-ls-menu-item wpml-ls-first-item menu-item-type-wpml_ls_menu_item menu-item-object-wpml_ls_menu_item menu-item-has-children menu-item-wpml-ls-32-en">
+				<a title="English" href="https://www.authenticgermanlearning.com/shop/">
+					<span>
+						<img class="wpml-ls-flag" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="en" title="English" data-lazy-src="https://www.authenticgermanlearning.com/wp-content/plugins/sitepress-multilingual-cms/res/flags/en.png" />
+						<noscript><img class="wpml-ls-flag" src="https://www.authenticgermanlearning.com/wp-content/plugins/sitepress-multilingual-cms/res/flags/en.png" alt="en" title="English" /></noscript>
+						<span class="wpml-ls-display">English</span>
+					</span>
+				</a>
+				<ul class="sub-menu">
+					<li id="menu-item-wpml-ls-32-de" class="menu-item wpml-ls-slot-32 wpml-ls-item wpml-ls-item-de wpml-ls-menu-item menu-item-type-wpml_ls_menu_item menu-item-object-wpml_ls_menu_item menu-item-wpml-ls-32-de">
+						<a title="German" href="https://www.authenticgermanlearning.com/shop/?lang=de">
+							<span>
+								<img class="wpml-ls-flag" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="de" title="Deutsch" data-lazy-src="https://www.authenticgermanlearning.com/wp-content/plugins/sitepress-multilingual-cms/res/flags/de.png" />
+								<noscript><img class="wpml-ls-flag" src="https://www.authenticgermanlearning.com/wp-content/plugins/sitepress-multilingual-cms/res/flags/de.png" alt="de" title="Deutsch" /></noscript>
+								<span class="wpml-ls-display">German</span>
+							</span>
+						</a>
+					</li>
+					<li id="menu-item-wpml-ls-32-it" class="menu-item wpml-ls-slot-32 wpml-ls-item wpml-ls-item-it wpml-ls-menu-item menu-item-type-wpml_ls_menu_item menu-item-object-wpml_ls_menu_item menu-item-wpml-ls-32-it">
+						<a title="Italian" href="https://www.authenticgermanlearning.com/shop/?lang=it">
+							<span>
+								<img class="wpml-ls-flag" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="it" title="Italiano" data-lazy-src="https://www.authenticgermanlearning.com/wp-content/plugins/sitepress-multilingual-cms/res/flags/it.png" />
+								<noscript><img class="wpml-ls-flag" src="https://www.authenticgermanlearning.com/wp-content/plugins/sitepress-multilingual-cms/res/flags/it.png" alt="it" title="Italiano" /></noscript>
+								<span class="wpml-ls-display">Italian</span>
+							</span>
+						</a>
+					</li>
+					<li id="menu-item-wpml-ls-32-zh-hans" class="menu-item wpml-ls-slot-32 wpml-ls-item wpml-ls-item-zh-hans wpml-ls-menu-item wpml-ls-last-item menu-item-type-wpml_ls_menu_item menu-item-object-wpml_ls_menu_item menu-item-wpml-ls-32-zh-hans">
+						<a title="Chinese (Simplified)" href="https://www.authenticgermanlearning.com/shop/?lang=zh-hans">
+							<span>
+								<img class="wpml-ls-flag" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E" alt="zh-hans" title="简体中文" data-lazy-src="https://www.authenticgermanlearning.com/wp-content/plugins/sitepress-multilingual-cms/res/flags/zh.png" />
+								<noscript><img class="wpml-ls-flag" src="https://www.authenticgermanlearning.com/wp-content/plugins/sitepress-multilingual-cms/res/flags/zh.png" alt="zh-hans" title="简体中文" /></noscript>
+								<span class="wpml-ls-display">Chinese (Simplified)</span>
+							</span>
+						</a>
+					</li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+</nav>
+{{ end }}

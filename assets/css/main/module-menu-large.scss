@@ -1,0 +1,96 @@
+.menu-toggle {
+	// colors
+	background-color: #fff;
+	color: #333;
+	border-top: 1px solid #eee;
+
+	line-height: 20px;
+	position: relative;
+	right: 0;
+	width: 100%;
+	z-index: 1000;
+
+	&,
+	&.sub-menu-toggle {
+		background: transparent;
+		border-width: 0;
+		display: block;
+		margin: 0 auto;
+		overflow: hidden;
+		text-align: center;
+		visibility: visible;
+	}
+
+	&::before {
+		margin-right: 10px;
+		text-rendering: auto;
+		transform: translate(0, 0);
+	}
+}
+
+.dashicons-menu {
+
+	&::before {
+		content: "\f333";
+	}
+}
+
+.dashicons,
+.dashicons-before:before {
+	font-family: dashicons;
+	display: inline-block;
+	line-height: 1;
+	font-weight: 400;
+	font-style: normal;
+	speak: never;
+	text-decoration: inherit;
+	text-transform: none;
+	text-rendering: auto;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	width: 20px;
+	height: 20px;
+	font-size: 20px;
+	vertical-align: top;
+	text-align: center;
+	transition: color .1s ease-in;
+}
+
+input {
+	position: absolute;
+	left: -100vw;
+
+	/* NOTE: Whenever you hide something with display: none; or visibility: hidden; you make that content inaccessible by screen readers. */
+}
+
+input:not(:checked)+div {
+	// max-height: 0;
+	background-color: green;
+}
+
+input:checked+div {
+	background-color: pink;
+	// max-height: $menu-expanded_height;
+}
+
+.nav-primary {
+	background-color: red;
+
+
+
+	div.menu {
+		flex-basis: 100%;
+		flex-grow: 1;
+		align-items: center;
+		// line-height: $menu_line-height;
+
+		// for the transition
+		overflow: hidden;
+
+		@media(prefers-reduced-motion:no-preference) {
+			transition: all .35s ease;
+		}
+
+		// end of &>div.collapse
+	}
+}

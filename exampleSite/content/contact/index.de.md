@@ -1,5 +1,5 @@
 ---
 menu:
-  header:
+  main:
     name: Kontaktiere Mich
 ---
