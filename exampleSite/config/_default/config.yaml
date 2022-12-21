@@ -1,0 +1,11 @@
+title: Module Menu Large
+module:
+  imports:
+    - path: github.com/faetools/module-menu-large
+    - path: github.com/faetools/module-css-bundler
+    - path: github.com/faetools/font-google-roboto
+build:
+  writeStats: true
+languages:
+  en: {}
+  de: {}
