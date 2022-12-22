@@ -2,8 +2,6 @@
 
 {{/*  <button class="menu-toggle dashicons-before dashicons-menu" aria-expanded="false" aria-pressed="false" id="genesis-mobile-nav-primary">Menu</button>  */}}
 
-some content
-
 <nav class="nav-primary">
 
 <label
@@ -21,7 +19,12 @@ some content
 		{{ range .Site.Menus.main }}
 		<li>
 			{{ $isActive := or ($currentPage.IsMenuCurrent "main" .) ($currentPage.HasMenuCurrent "main" .) }}
-			<a class="{{ if $isActive }}active{{ end }}" href="{{ .URL }}">{{ .Name }}</a>
+			<a class="{{ if $isActive }}active{{ end }}" href="{{ .URL }}">
+				<span>{{ .Name }}</span>
+				{{ with .Post }}
+				<span class="menu-item-description">{{ . }}</span>
+				{{ end }}
+			</a>
 		</li>
 		{{ end }}
 	</ul>
@@ -36,30 +39,6 @@ some content
 <nav class="nav-primary" aria-label="Main" id="genesis-nav-primary">
 	<div class="wrap">
 		<ul id="menu-main-menu" class="menu genesis-nav-menu menu-primary js-superfish">
-			{{ range . }}
-			<li>
-				<a href="{{.URL }}">
-					<span>{{ .Name }}</span>
-					{{ with .Post }}
-					<span class="description">{{ . }}</span>
-					{{ end }}
-				</a>
-				{{ with .Children }}
-				<ul class="sub-menu">
-					{{ range . }}
-					<li>
-						<a href="{{.URL }}">
-							<span>{{ .Name }}</span>
-							{{ with .Post }}
-							<span class="description">{{ . }}</span>
-							{{ end }}
-						</a>
-					</li>
-					{{ end }}
-				</ul>
-				{{ end }}
-			</li>
-			{{ end }}
 			<li id="menu-item-702" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-702">
 				<a href="https://www.authenticgermanlearning.com/start-learning-german/">
 					<span>Start Here</span>
