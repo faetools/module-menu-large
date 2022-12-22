@@ -56,9 +56,16 @@ $menu-color-hover: #b4151b;
 		position: absolute;
 		left: -100vw;
 
+		// hide the menu
 		&:not(:checked)+div {
-			// hide the menu
 			max-height: 0;
+		}
+
+		// hide the submenu
+		&:not(:checked)+ul {
+			max-height: 0;
+			position: absolute;
+			left: -100vw;
 		}
 
 		&:checked+div {
@@ -108,9 +115,15 @@ $menu-color-hover: #b4151b;
 			list-style-type: none;
 		}
 
+		.sub-menu {
+			padding-left: 20px;
+
+			.sub-menu {
+				padding-left: 40px;
+			}
+		}
+
 		a {
-
-
 			border: none;
 			padding: 12px;
 			width: 100%;
