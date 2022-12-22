@@ -4,7 +4,6 @@
       "a",
       "article",
       "body",
-      "button",
       "div",
       "h1",
       "head",
@@ -30,11 +29,9 @@
       "active",
       "current-menu-item",
       "current_page_item",
-      "dashicons-arrow-down-alt2",
-      "dashicons-before",
-      "dashicons-menu",
       "description",
       "fa-bars",
+      "fa-chevron-down",
       "fa-solid",
       "genesis-nav-menu",
       "js-superfish",
@@ -152,7 +149,8 @@
       "menu-item-wpml-ls-32-zh-hans",
       "menu-main-menu",
       "menu-toggler",
-      "sub-menu-toggle"
+      "sub-menu-toggle-start",
+      "sub-menu-toggle-submenu"
     ]
   }
 }

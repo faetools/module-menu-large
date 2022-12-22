@@ -1,23 +1,27 @@
-$menu-color: #a80f0f;
+$menu-color: #940000; // #a80f0f; // #b4151b
 $menu-color-hover: #b4151b;
 
-
 .nav-primary {
+
+	.menu-toggle,
+	.sub-menu-toggle {
+		display: block;
+		text-align: center;
+		appearance: button;
+		cursor: pointer;
+		text-transform: uppercase;
+	}
+
 	.menu-toggle {
 		// colors
 		background-color: #fff;
 		color: #333;
 
-		// make it look like a button
-		display: block;
-		text-align: center;
-		appearance: button;
-		cursor: pointer;
-		padding: 20px 25px;
-		line-height: 20px;
-		text-transform: uppercase;
+		// set size
 		font-size: 1.4rem;
 		font-weight: 700;
+		padding: 20px 25px;
+		line-height: 20px;
 
 		// grey outline when in focus
 		&:focus {
@@ -28,6 +32,22 @@ $menu-color-hover: #b4151b;
 		&>i {
 			margin-right: 10px;
 		}
+	}
+
+	.sub-menu-toggle {
+		// make it a square of a certain size
+		padding: 12px;
+		width: 40px;
+
+		// put it to the right
+		float: right;
+		box-sizing: border-box;
+		position: absolute;
+		right: 0;
+		top: 0;
+
+		// on top of other things
+		z-index: 100;
 	}
 
 	input {
@@ -52,10 +72,17 @@ $menu-color-hover: #b4151b;
 	div.menu {
 		// make a smooth transition
 		overflow: hidden;
-		background-color: $menu-color;
 
 		@media(prefers-reduced-motion:no-preference) {
 			transition: max-height .35s ease;
+		}
+
+		// coloring
+		background-color: $menu-color;
+
+		&>ul {
+			// only screen and (max-width: 1100px)
+			background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.065) 100%);
 		}
 
 		ul {
@@ -125,8 +152,8 @@ $menu-color-hover: #b4151b;
 	}
 
 	.sub-menu-toggle {
-		background-color: #940000 !important;
-		color: #ffffff !important;
+		background-color: $menu-color;
+		color: white;
 		border-width: 0;
 	}
 }
