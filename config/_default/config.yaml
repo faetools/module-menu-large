@@ -1,0 +1,9 @@
+title: Module Menu Large
+module:
+  imports:
+    - path: github.com/faetools/font-font-awesome
+build:
+  writeStats: true
+languages:
+  en: {}
+  de: {}
