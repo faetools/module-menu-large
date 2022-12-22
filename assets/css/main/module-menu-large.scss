@@ -45,7 +45,9 @@
 			border: 1px red solid;
 
 			// needs to be set for a smooth transition
-			max-height: fit-content;
+			// not ideal but we don't know the real height to fit the content
+			// and fit-content does not work
+			max-height: 100vh;
 		}
 	}
 
