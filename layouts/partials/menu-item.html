@@ -1,0 +1,34 @@
+<li class="{{ if .HasChildren }}menu-item-has-children{{ end }}">
+	{{ $isActive := or (.Page.IsMenuCurrent .Menu .Entry) (.Page.HasMenuCurrent .Menu .Entry) }}
+
+	{{/* Render the menu item */}}
+	<a class="{{ if $isActive }}active{{ end }}" href="{{ .Entry.URL }}">
+		<span>{{ .Entry.Name }}</span>
+		{{ with .Entry.Post }}
+		<span class="menu-item-description">{{ . }}</span>
+		{{ end }}
+	</a>
+
+	{{/* Render any children in a submenu */}}
+	{{ with .Entry.Children }}
+	<label
+		class="sub-menu-toggle"
+		for="sub-menu-toggle"
+		aria-label="Toggle navigation">
+		{{/* hamburger icon  */}}
+		<i class="fa-solid fa-bars"></i>
+		<span class="screen-reader-text">Submenu</span>
+	</label>
+	<input type="checkbox" id="sub-menu-toggle" />
+
+	<ul class="sub-menu">
+		{{ range . }}
+			{{ partial "menu-item" (dict
+				"Page" $.Page
+				"Entry" .
+				"Menu" $.Menu
+			) }}
+		{{ end }}
+	</ul>
+	{{ end }}
+</li>

@@ -4,6 +4,7 @@
       "a",
       "article",
       "body",
+      "button",
       "div",
       "h1",
       "head",
@@ -29,6 +30,7 @@
       "active",
       "current-menu-item",
       "current_page_item",
+      "dashicons-arrow-down-alt2",
       "dashicons-before",
       "dashicons-menu",
       "description",
@@ -91,7 +93,9 @@
       "nav-primary",
       "page-item-654",
       "page_item",
+      "screen-reader-text",
       "sub-menu",
+      "sub-menu-toggle",
       "wpml-ls-current-language",
       "wpml-ls-display",
       "wpml-ls-first-item",
@@ -147,7 +151,8 @@
       "menu-item-wpml-ls-32-it",
       "menu-item-wpml-ls-32-zh-hans",
       "menu-main-menu",
-      "menu-toggler"
+      "menu-toggler",
+      "sub-menu-toggle"
     ]
   }
 }

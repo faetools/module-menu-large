@@ -5,11 +5,11 @@
 <nav class="nav-primary">
 
 <label
-	class="menu-toggle dashicons-before dashicons-menu"
+	class="menu-toggle"
 	for="menu-toggler"
 	aria-label="Toggle navigation">
 	{{/* hamburger icon  */}}
-	<i class="fa-solid fa-bars"></i> Menu</label>
+	<i class="fa-solid fa-bars"></i>Menu</label>
 <input type="checkbox" id="menu-toggler" />
 
 
@@ -17,15 +17,11 @@
 	{{ $currentPage := . }}
 	<ul>
 		{{ range .Site.Menus.main }}
-		<li>
-			{{ $isActive := or ($currentPage.IsMenuCurrent "main" .) ($currentPage.HasMenuCurrent "main" .) }}
-			<a class="{{ if $isActive }}active{{ end }}" href="{{ .URL }}">
-				<span>{{ .Name }}</span>
-				{{ with .Post }}
-				<span class="menu-item-description">{{ . }}</span>
-				{{ end }}
-			</a>
-		</li>
+			{{ partial "menu-item" (dict
+				"Page" $currentPage
+				"Entry" .
+				"Menu" "main"
+			) }}
 		{{ end }}
 	</ul>
 </div>
