@@ -2,18 +2,19 @@
 
 {{/*  <button class="menu-toggle dashicons-before dashicons-menu" aria-expanded="false" aria-pressed="false" id="genesis-mobile-nav-primary">Menu</button>  */}}
 
+some content
+
+<nav class="nav-primary">
 
 <label
 	class="menu-toggle dashicons-before dashicons-menu"
 	for="menu-toggler"
 	aria-label="Toggle navigation">
-	{{/*  icon  */}}
-	<i class="fa-solid fa-bars"></i>
-</label>
+	{{/* hamburger icon  */}}
+	<i class="fa-solid fa-bars"></i> Menu</label>
 <input type="checkbox" id="menu-toggler" />
 
 
-{{- /* Begin Menu */ -}}
 <div class="menu">
 	my menu
 	{{ $currentPage := . }}
@@ -26,6 +27,8 @@
 		{{ end }}
 	</ul>
 </div>
+
+</nav>
 
 <hr>
 
