@@ -15,6 +15,7 @@
 	{{/* Render any children in a submenu */}}
 	{{ with .Entry.Children }}
 
+	<input type="checkbox" id="sub-menu-toggle-{{ $.Entry.Identifier }}" />
 	<label
 		class="sub-menu-toggle"
 		for="sub-menu-toggle-{{ $.Entry.Identifier }}"
@@ -23,7 +24,6 @@
 		<i class="fa-solid fa-chevron-down"></i>
 		<span class="screen-reader-text">Submenu</span>
 	</label>
-	<input type="checkbox" id="sub-menu-toggle-{{ $.Entry.Identifier }}" />
 
 	<ul class="sub-menu">
 		{{ range . }}

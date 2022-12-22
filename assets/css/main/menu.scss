@@ -1,6 +1,7 @@
 $menu-color: #940000; // #a80f0f; // #b4151b
 $menu-color-hover: #b4151b;
 
+// TODO add comments, prune unnessessary lines
 .nav-primary {
 
 	.menu-toggle,
@@ -57,22 +58,33 @@ $menu-color-hover: #b4151b;
 		left: -100vw;
 
 		// hide the menu
-		&:not(:checked)+div {
+		&:not(:checked)~div {
 			max-height: 0;
 		}
 
+		// set max-height when menu is showing
+		// so we can have a transition animation
+		&:checked~div {
+			// needs to be set for a smooth transition
+			// not ideal but we don't know the real height to fit the content
+			// and fit-content does not work
+			max-height: 100vh;
+		}
+
 		// hide the submenu
-		&:not(:checked)+ul {
+		&:not(:checked)~ul {
 			max-height: 0;
 			position: absolute;
 			left: -100vw;
 		}
 
-		&:checked+div {
-			// needs to be set for a smooth transition
-			// not ideal but we don't know the real height to fit the content
-			// and fit-content does not work
-			max-height: 100vh;
+		// rotate the arrow if submenu is showing
+		&:checked+label.sub-menu-toggle>i {
+			transform: rotate(180deg);
+
+			@media(prefers-reduced-motion:no-preference) {
+				transition: transform .25s ease;
+			}
 		}
 	}
 
@@ -88,7 +100,7 @@ $menu-color-hover: #b4151b;
 		background-color: $menu-color;
 
 		&>ul {
-			// only screen and (max-width: 1100px)
+			// TODO turn off for >1100px?
 			background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.065) 100%);
 		}
 
