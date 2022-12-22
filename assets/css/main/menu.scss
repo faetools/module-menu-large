@@ -76,7 +76,7 @@ $menu-color-hover: #b4151b;
 		}
 	}
 
-	div.menu {
+	.menu {
 		// make a smooth transition
 		overflow: hidden;
 
@@ -115,14 +115,6 @@ $menu-color-hover: #b4151b;
 			list-style-type: none;
 		}
 
-		.sub-menu {
-			padding-left: 20px;
-
-			.sub-menu {
-				padding-left: 40px;
-			}
-		}
-
 		a {
 			border: none;
 			padding: 12px;
@@ -159,8 +151,11 @@ $menu-color-hover: #b4151b;
 		}
 	}
 
+
+
 	// don't display the description on mobile
-	.menu-item-description {
+	.menu-item-pre,
+	.menu-item-post {
 		display: none;
 	}
 

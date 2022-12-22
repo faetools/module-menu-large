@@ -1,0 +1,7 @@
+
+{{ $maxdepth := 0 }}
+{{ range . }}
+	{{ $maxdepth = $maxdepth | math.Max (partial "menu-entry-depth" .) }}
+{{ end }}
+
+{{ return $maxdepth }}

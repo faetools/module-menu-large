@@ -3,9 +3,12 @@
 
 	{{/* Render the menu item */}}
 	<a class="{{ if $isActive }}active{{ end }}" href="{{ .Entry.URL }}">
+		{{ with .Entry.Pre }}
+		<span class="menu-item-pre">{{ . }}</span>
+		{{ end }}
 		<span>{{ .Entry.Name }}</span>
 		{{ with .Entry.Post }}
-		<span class="menu-item-description">{{ . }}</span>
+		<span class="menu-item-post">{{ . }}</span>
 		{{ end }}
 	</a>
 
