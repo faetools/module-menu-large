@@ -1,5 +1,5 @@
 // we need to have sufficient specificity
-.nav-primary .menu  {
+.menu  {
 
 	// get the depth of the menu
 	{{ $depth := partial "menu-depth" site.Menus.main }}

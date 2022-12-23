@@ -1,7 +1,83 @@
 $menu-color: #940000; // #a80f0f; // #b4151b
 $menu-color-hover: #b4151b;
 
-// TODO add comments, prune unnessessary lines
+
+.menu {
+	@media(prefers-reduced-motion:no-preference) {
+		// make a smooth transition
+		transition: max-height .35s ease;
+	}
+
+	// should clip text if the menu entry name is too long
+	overflow: hidden;
+
+	// coloring
+	background-color: $menu-color;
+
+	&>ul {
+		// TODO turn off for >1100px?
+		background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.065) 100%);
+	}
+
+	ul {
+		// set size
+		font-size: 1.6rem;
+		font-weight: 600;
+		line-height: 1;
+
+		margin: 0;
+		padding: 0;
+
+		// Allows the browser to handle all pan and zoom interactions.
+		touch-action: auto;
+	}
+
+	li {
+		// display: block;
+		// text-align: left;
+		// margin: 0;
+		// padding-bottom: 0;
+
+		// don't display the list marker
+		list-style-type: none;
+
+		// make sure the arrow is in the right position
+		position: relative;
+	}
+
+	a {
+		// set colors and opacity according to
+		// whether or not it is active and if the user is hovering over it
+		color: contrast($menu-color);
+
+		// a bit transparent if not active or hover
+		opacity: .8;
+
+		// fill the box nicely
+		display: block;
+		padding: 12px;
+		font-weight: 700;
+		text-decoration: none;
+
+		&:hover,
+		&:focus {
+			color: contrast($menu-color-hover);
+			background-color: $menu-color-hover;
+		}
+
+		// menu item leading to the current page
+		&.active {
+			opacity: 1;
+
+			&:hover,
+			&:focus {
+				color: contrast($menu-color);
+				background-color: $menu-color;
+			}
+		}
+	}
+}
+
 .nav-primary {
 	.toggle {
 		// make the toggles look like buttons
@@ -82,82 +158,6 @@ $menu-color-hover: #b4151b;
 
 			@media(prefers-reduced-motion:no-preference) {
 				transition: transform .25s ease;
-			}
-		}
-	}
-
-	.menu {
-		@media(prefers-reduced-motion:no-preference) {
-			// make a smooth transition
-			transition: max-height .35s ease;
-		}
-
-		// should clip text if the menu entry name is too long
-		overflow: hidden;
-
-		// coloring
-		background-color: $menu-color;
-
-		&>ul {
-			// TODO turn off for >1100px?
-			background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.065) 100%);
-		}
-
-		ul {
-			// set size
-			font-size: 1.6rem;
-			font-weight: 600;
-			line-height: 1;
-
-			margin: 0;
-			padding: 0;
-
-			// Allows the browser to handle all pan and zoom interactions.
-			touch-action: auto;
-		}
-
-		li {
-			// display: block;
-			// text-align: left;
-			// margin: 0;
-			// padding-bottom: 0;
-
-			// don't display the list marker
-			list-style-type: none;
-
-			// make sure the arrow is in the right position
-			position: relative;
-		}
-
-		a {
-			// set colors and opacity according to
-			// whether or not it is active and if the user is hovering over it
-			color: contrast($menu-color);
-
-			// a bit transparent if not active or hover
-			opacity: .8;
-
-			// fill the box nicely
-			display: block;
-			padding: 12px;
-			font-weight: 700;
-			text-decoration: none;
-
-			&:hover,
-			&:focus {
-				color: contrast($menu-color-hover);
-				background-color: $menu-color-hover;
-			}
-
-			// menu item leading to the current page
-			&.active {
-				opacity: 1;
-
-				&:hover,
-				&:focus {
-					color: contrast($menu-color);
-					background-color: $menu-color;
-				}
 			}
 		}
 	}
