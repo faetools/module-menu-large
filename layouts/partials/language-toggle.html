@@ -1,27 +1,18 @@
 {{ if .Site.IsMultiLingual }}
 
 <li {{ if .IsTranslated }}class="menu-item-has-children"{{ end }}>
-	{{/* Render the menu item */}}
-	<a href="{{ .RelPermalink }}">
+	{{ with .Translations }}
+	<input type="checkbox" id="menu-lang-toggle" />
+	<label
+		class="toggle menu-lang-toggle"
+		for="menu-lang-toggle"
+		aria-label="Toggle navigation">
 		<i class="fa-solid fa-language"></i>
-		{{- with .Language.LanguageName }}
+		{{- with $.Language.LanguageName }}
 			<span>{{- T . -}}</span>
 		{{ else }}
 			{{ errorf "languageName not defined for %s" .Language }}
 		{{ end -}}
-	</a>
-
-	{{ with .Translations }}
-
-	{{/* Render any children in a submenu */}}
-	<input type="checkbox" id="menu-language-toggle" />
-	<label
-		class="toggle sub-menu-toggle"
-		for="menu-language-toggle"
-		aria-label="Toggle navigation">
-		{{/* down arrow */}}
-		<i class="fa-solid fa-chevron-down"></i>
-		<span class="sr-only">Submenu</span>
 	</label>
 
 	<ul class="sub-menu">
@@ -38,6 +29,16 @@
 
 		{{ end }}
 	</ul>
+	{{ else }}
+
+	<a>
+		<i class="fa-solid fa-language"></i>
+		{{- with $.Language.LanguageName }}
+			<span>{{- T . -}}</span>
+		{{ else }}
+			{{ errorf "languageName not defined for %s" .Language }}
+		{{ end -}}
+	</a>
 
 	{{ end }}
 </li>

@@ -27,12 +27,12 @@
       "fa-bars",
       "fa-chevron-down",
       "fa-language",
-      "fa-light",
       "fa-solid",
       "menu",
       "menu-item-has-children",
       "menu-item-post",
       "menu-item-pre",
+      "menu-lang-toggle",
       "menu-toggle",
       "nav-primary",
       "sr-only",
@@ -41,7 +41,7 @@
       "toggle"
     ],
     "ids": [
-      "menu-language-toggle",
+      "menu-lang-toggle",
       "menu-toggler",
       "sub-menu-toggle-start",
       "sub-menu-toggle-submenu"

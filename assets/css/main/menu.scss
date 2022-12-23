@@ -44,7 +44,8 @@ $menu-color-hover: #b4151b;
 		position: relative;
 	}
 
-	a {
+	a,
+	label.menu-lang-toggle {
 		// set colors and opacity according to
 		// whether or not it is active and if the user is hovering over it
 		color: contrast($menu-color);
@@ -58,11 +59,17 @@ $menu-color-hover: #b4151b;
 		font-weight: 700;
 		text-decoration: none;
 
+		// menu-lang-toggle should not be uppercase
+		text-transform: initial;
+
 		&:hover,
 		&:focus {
 			color: contrast($menu-color-hover);
 			background-color: $menu-color-hover;
 		}
+	}
+
+	a {
 
 		// menu item leading to the current page
 		&.active {
@@ -76,6 +83,7 @@ $menu-color-hover: #b4151b;
 		}
 	}
 }
+
 
 .nav-primary {
 	.toggle {
@@ -124,6 +132,11 @@ $menu-color-hover: #b4151b;
 		z-index: 100;
 	}
 
+	.menu-lang-toggle {
+		position: inherit;
+		text-align: inherit;
+	}
+
 	input {
 		// The input is hidden, only the label is visible
 		// NOTE: Whenever you hide something with display: none; or visibility: hidden; you make that content inaccessible by screen readers.
@@ -152,7 +165,7 @@ $menu-color-hover: #b4151b;
 		}
 
 		// rotate the arrow if submenu is showing
-		&:checked+label.sub-menu-toggle>i {
+		&:checked+label.sub-menu-toggle>.fa-chevron-down {
 			transform: rotate(180deg);
 
 			@media(prefers-reduced-motion:no-preference) {
