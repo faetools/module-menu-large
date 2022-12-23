@@ -7,5 +7,7 @@ module:
 build:
   writeStats: true
 languages:
-  en: {}
-  de: {}
+  en:
+    languageName: English
+  de:
+    languageName: German
