@@ -4,5 +4,5 @@ menu:
     identifier: start
     name: Start Here
     post: Go Here First
-    weight: 1
+    weight: 3
 ---

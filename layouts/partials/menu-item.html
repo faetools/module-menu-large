@@ -25,12 +25,13 @@
 		<span class="sr-only">Submenu</span>
 	</label>
 
-	<ul class="sub-menu">
+	<ul class="sub-menu depth-{{ $.Depth }}">
 		{{ range . }}
 			{{ partial "menu-item" (dict
 				"Page" $.Page
 				"Entry" .
 				"Menu" $.Menu
+				"Depth" (add 1 $.Depth)
 			) }}
 		{{ end }}
 	</ul>

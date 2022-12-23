@@ -24,6 +24,8 @@
     ],
     "classes": [
       "active",
+      "depth-1",
+      "depth-2",
       "fa-bars",
       "fa-chevron-down",
       "fa-language",
