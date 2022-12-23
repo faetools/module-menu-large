@@ -137,6 +137,11 @@ $menu-color: #940000; // #a80f0f; // #b4151b
 			position: absolute;
 		}
 
+		&.depth-2 {
+			position: absolute;
+			left: 20rem;
+		}
+
 		// TODO check how specific it needs to be
 		li {
 			display: flex;
