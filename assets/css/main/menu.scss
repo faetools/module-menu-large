@@ -12,8 +12,6 @@ $menu-color-hover: #b4151b;
 	}
 
 	ul {
-		display: grid;
-
 		// set size
 		font-size: 1.6rem;
 		font-weight: 600;
@@ -27,11 +25,6 @@ $menu-color-hover: #b4151b;
 	}
 
 	li {
-		// display: block;
-		// text-align: left;
-		// margin: 0;
-		// padding-bottom: 0;
-
 		// don't display the list marker
 		list-style-type: none;
 
