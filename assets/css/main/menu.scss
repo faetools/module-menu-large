@@ -156,10 +156,6 @@ $menu-color-hover: #b4151b;
 		// rotate the arrow if submenu is showing
 		&:checked+label.sub-menu-toggle>.fa-chevron-down {
 			transform: rotate(180deg);
-
-			@media(prefers-reduced-motion:no-preference) {
-				transition: transform .25s ease;
-			}
 		}
 	}
 
@@ -174,5 +170,11 @@ $menu-color-hover: #b4151b;
 	.sub-menu-toggle {
 		color: contrast($menu-color);
 		background-color: $menu-color;
+	}
+}
+
+@media(prefers-reduced-motion:no-preference) {
+	.fa-chevron-down {
+		transition: transform .25s ease;
 	}
 }
