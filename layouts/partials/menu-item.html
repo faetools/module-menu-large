@@ -1,12 +1,18 @@
 <li {{ if .HasChildren }}class="menu-item-has-children"{{ end }}>
-	{{ $isActive := or (.Page.IsMenuCurrent .Menu .Entry) (.Page.HasMenuCurrent .Menu .Entry) }}
-
 	{{/* Render the menu item */}}
-	<a {{ if $isActive }}class="active"{{ end }} href="{{ .Entry.URL }}">
+	<a
+		{{ if .Page.IsMenuCurrent .Menu .Entry }}
+			class="active"
+		{{ end }}
+
+		href="{{ .Entry.URL }}"
+		>
 		{{ with .Entry.Pre }}
 		<span class="menu-item-pre">{{ . }}</span>
 		{{ end }}
+
 		<span>{{ .Entry.Name }}</span>
+		
 		{{ with .Entry.Post }}
 		<span class="menu-item-post">{{ . }}</span>
 		{{ end }}

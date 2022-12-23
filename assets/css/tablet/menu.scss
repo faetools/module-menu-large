@@ -8,11 +8,13 @@ $menu-color: #940000; // #a80f0f; // #b4151b
 		background-color: $menu-color;
 	}
 
+	// make sure submenus are showing up correctly
 	ul {
 		display: flex;
 	}
 
 	li {
+
 		// 		// display: block;
 		// 		// text-align: left;
 		// 		// margin: 0;
@@ -124,14 +126,20 @@ $menu-color: #940000; // #a80f0f; // #b4151b
 		}
 	}
 
-	// show the submenu
 	// TODO check how specific it needs to be
+	.menu li:hover>ul.sub-menu,
 	.menu a:hover~ul.sub-menu,
 	.menu a~ul.sub-menu:hover {
+		// show the submenu
 		display: block;
 
 		// fixed width so that the sub-menus under this one align well
 		width: 20rem;
+
+		// make sure submenus are showing up correctly
+		// li {
+		// 	display: grid;
+		// }
 
 		&.depth-1 {
 			position: absolute;
@@ -143,9 +151,7 @@ $menu-color: #940000; // #a80f0f; // #b4151b
 		}
 
 		// TODO check how specific it needs to be
-		li {
-			display: flex;
-		}
+
 	}
 
 	// use the full width of the text
@@ -174,4 +180,9 @@ $menu-color: #940000; // #a80f0f; // #b4151b
 		// 		color: contrast($menu-color);
 		// 		background-color: $menu-color;
 	}
+}
+
+.sub-menu li {
+	// make sure submenus are showing up correctly
+	display: grid;
 }
