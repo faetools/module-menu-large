@@ -3,14 +3,20 @@ $menu-color-hover: #b4151b;
 
 // TODO add comments, prune unnessessary lines
 .nav-primary {
-
-	.menu-toggle,
-	.sub-menu-toggle {
+	.toggle {
+		// make the toggles look like buttons
 		display: block;
-		text-align: center;
 		appearance: button;
 		cursor: pointer;
+
+		// adjust the text
+		text-align: center;
 		text-transform: uppercase;
+
+		// grey outline when in focus
+		&:focus {
+			outline: #ccc solid 1px;
+		}
 	}
 
 	.menu-toggle {
@@ -24,11 +30,6 @@ $menu-color-hover: #b4151b;
 		padding: 20px 25px;
 		line-height: 20px;
 
-		// grey outline when in focus
-		&:focus {
-			outline: #ccc solid 1px;
-		}
-
 		// add some space between hamburger symbol and text
 		&>i {
 			margin-right: 10px;
@@ -36,13 +37,10 @@ $menu-color-hover: #b4151b;
 	}
 
 	.sub-menu-toggle {
-		// make it a square of a certain size
+		// square of a certain size
 		padding: 12px;
-		width: 40px;
 
 		// put it to the right
-		float: right;
-		box-sizing: border-box;
 		position: absolute;
 		right: 0;
 		top: 0;
@@ -67,13 +65,13 @@ $menu-color-hover: #b4151b;
 		&:checked~div {
 			// needs to be set for a smooth transition
 			// not ideal but we don't know the real height to fit the content
-			// and fit-content does not work
+			// and fit-content, unset, or auto does not work
 			max-height: 100vh;
 		}
 
 		// hide the submenu
 		&:not(:checked)~ul {
-			max-height: 0;
+			height: 0;
 			position: absolute;
 			left: -100vw;
 		}
@@ -89,12 +87,13 @@ $menu-color-hover: #b4151b;
 	}
 
 	.menu {
-		// make a smooth transition
-		overflow: hidden;
-
 		@media(prefers-reduced-motion:no-preference) {
+			// make a smooth transition
 			transition: max-height .35s ease;
 		}
+
+		// should clip text if the menu entry name is too long
+		overflow: hidden;
 
 		// coloring
 		background-color: $menu-color;
@@ -105,47 +104,47 @@ $menu-color-hover: #b4151b;
 		}
 
 		ul {
-			clear: both;
+			// set size
 			font-size: 1.6rem;
 			font-weight: 600;
 			line-height: 1;
-			width: 100%;
-			touch-action: auto;
-			position: relative;
+
 			margin: 0;
 			padding: 0;
-			box-sizing: border-box;
+
+			// Allows the browser to handle all pan and zoom interactions.
+			touch-action: auto;
 		}
 
 		li {
-			display: block;
-			float: none;
-			margin: 0;
-			position: relative;
-			text-align: left;
-			padding-bottom: 0;
+			// display: block;
+			// text-align: left;
+			// margin: 0;
+			// padding-bottom: 0;
+
+			// don't display the list marker
 			list-style-type: none;
+
+			// make sure the arrow is in the right position
+			position: relative;
 		}
 
 		a {
-			border: none;
-			padding: 12px;
-			width: 100%;
-
-			font-weight: 700;
-			position: relative;
-			z-index: 2;
-			text-decoration: none;
-			display: block;
-
 			// set colors and opacity according to
 			// whether or not it is active and if the user is hovering over it
 			color: contrast($menu-color);
-			opacity: 0.8;
+
+			// a bit transparent if not active or hover
+			opacity: .8;
+
+			// fill the box nicely
+			display: block;
+			padding: 12px;
+			font-weight: 700;
+			text-decoration: none;
 
 			&:hover,
 			&:focus {
-				opacity: 1;
 				color: contrast($menu-color-hover);
 				background-color: $menu-color-hover;
 			}
@@ -163,30 +162,16 @@ $menu-color-hover: #b4151b;
 		}
 	}
 
-
-
-	// don't display the description on mobile
+	// don't display the menu item description on mobile
 	.menu-item-pre,
 	.menu-item-post {
 		display: none;
 	}
 
+	// make sure the toggle has the same colors
+	// unaffected by shading
 	.sub-menu-toggle {
+		color: contrast($menu-color);
 		background-color: $menu-color;
-		color: white;
-		border-width: 0;
 	}
-}
-
-.screen-reader-text {
-	clip: rect(1px, 1px, 1px, 1px);
-	word-wrap: normal;
-	border: 0;
-	clip-path: inset(50%);
-	height: 1px;
-	margin: -1px;
-	overflow: hidden;
-	padding: 0;
-	position: absolute !important;
-	width: 1px;
 }

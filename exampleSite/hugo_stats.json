@@ -32,9 +32,10 @@
       "menu-item-pre",
       "menu-toggle",
       "nav-primary",
-      "screen-reader-text",
+      "sr-only",
       "sub-menu",
-      "sub-menu-toggle"
+      "sub-menu-toggle",
+      "toggle"
     ],
     "ids": [
       "menu-toggler",
