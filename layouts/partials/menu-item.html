@@ -7,12 +7,13 @@
 
 		href="{{ .Entry.URL }}"
 		>
-		{{ with .Entry.Pre }}
-		<span class="menu-item-pre">{{ . }}</span>
-		{{ end }}
+		<span>
+			{{ with .Entry.Pre }}
+				<span class="menu-item-pre">{{ . }}</span>
+			{{ end }}
+			{{- .Entry.Name }}
+		</span>
 
-		<span>{{ .Entry.Name }}</span>
-		
 		{{ with .Entry.Post }}
 		<span class="menu-item-post">{{ . }}</span>
 		{{ end }}

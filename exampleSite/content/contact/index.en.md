@@ -2,6 +2,6 @@
 menu:
   main:
     name: Contact Me
-    pre: Get a free consultation session.
+    pre: ">"
     weight: 2
 ---

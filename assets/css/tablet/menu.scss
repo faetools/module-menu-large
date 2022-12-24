@@ -26,6 +26,9 @@
 
 	a,
 	label.menu-lang-toggle {
+		// make it big
+		padding: 3.2rem;
+
 		// 		// set colors and opacity according to
 		// 		// whether or not it is active and if the user is hovering over it
 		// 		color: $menu-text-color;
@@ -49,7 +52,32 @@
 		}
 	}
 
+	// if the menu item does not have a description or is the language toggle
+	// we need to add a little bit more padding
+	a:not(:has(.menu-item-post)), label.menu-lang-toggle {
+		// original 3.2rem + font size 1.2rem + margin .5rem
+		padding-bottom: 4.9rem;
+	}
+
 	a {
+		.menu-item-post {
+			// make it show up now
+			display: block;
+
+			// a bit smaller
+			font-size: 1.2rem;
+			font-weight: 300;
+
+			// leave some space to the name of the menu entry
+			margin-top: .5rem;
+
+			// cut off any overflow
+			max-width: 16rem;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+
 
 		// menu item leading to the current page
 		&.active {
@@ -167,7 +195,6 @@
 	// }
 
 	// 	// don't display the menu item description on mobile
-	// 	.menu-item-pre,
 	.menu-item-post {
 		// 		display: none;
 	}
