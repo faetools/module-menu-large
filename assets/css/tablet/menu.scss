@@ -1,6 +1,3 @@
-$menu-color: #940000; // #a80f0f; // #b4151b
-// $menu-color-hover: #b4151b;
-
 .menu {
 
 	// expand the color over the whole row
@@ -31,7 +28,7 @@ $menu-color: #940000; // #a80f0f; // #b4151b
 	label.menu-lang-toggle {
 		// 		// set colors and opacity according to
 		// 		// whether or not it is active and if the user is hovering over it
-		// 		color: contrast($menu-color);
+		// 		color: $menu-text-color;
 
 		// 		// a bit transparent if not active or hover
 		// 		opacity: .8;
@@ -60,7 +57,7 @@ $menu-color: #940000; // #a80f0f; // #b4151b
 
 			&:hover,
 			&:focus {
-				// 				color: contrast($menu-color);
+				// 				color: $menu-text-color;
 				// 				background-color: $menu-color;
 			}
 		}
@@ -103,10 +100,18 @@ $menu-color: #940000; // #a80f0f; // #b4151b
 		// 		left: -100vw;
 
 
-		// show the menu
+		// always show the menu
 		// we need the same specificity as in main
 		&:not(:checked)~div {
 			max-height: fit-content;
+			overflow: visible;
+		}
+
+		// don't show the submenu
+		// just because the input was checked when the window was smaller
+		// now we need to show on hover
+		&~ul {
+			display: none;
 		}
 
 		// show the submenu
@@ -127,26 +132,19 @@ $menu-color: #940000; // #a80f0f; // #b4151b
 	}
 
 	// TODO check how specific it needs to be
+	// keep open the submenu below the entry
+	// and also the submenu itself when hovering over it
+	// (we just need to be specific)
 	.menu li:hover>ul.sub-menu,
-	.menu a:hover~ul.sub-menu,
 	.menu a~ul.sub-menu:hover {
-		// show the submenu
+		// show the submenu close to the containing menu
 		display: block;
+		position: absolute;
 
 		// fixed width so that the sub-menus under this one align well
 		width: 20rem;
 
-		// make sure submenus are showing up correctly
-		// li {
-		// 	display: grid;
-		// }
-
-		&.depth-1 {
-			position: absolute;
-		}
-
 		&.depth-2 {
-			position: absolute;
 			left: 20rem;
 		}
 
@@ -177,7 +175,7 @@ $menu-color: #940000; // #a80f0f; // #b4151b
 	// 	// make sure the toggle has the same colors
 	// 	// unaffected by shading
 	.sub-menu-toggle {
-		// 		color: contrast($menu-color);
+		// 		color: $menu-text-color;
 		// 		background-color: $menu-color;
 	}
 }

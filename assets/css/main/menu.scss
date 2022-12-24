@@ -134,7 +134,6 @@
 		// hide the menu
 		&:not(:checked)~div {
 			max-height: 0;
-			// don't show the menu initially
 			overflow: hidden;
 		}
 
