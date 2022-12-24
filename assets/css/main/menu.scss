@@ -1,7 +1,5 @@
-$menu-color: #940000; // #a80f0f; // #b4151b
-$menu-color-hover: #b4151b;
-
 .menu {
+
 	@media(prefers-reduced-motion:no-preference) {
 		// make a smooth transition
 		transition: max-height .35s ease;
@@ -46,7 +44,7 @@ $menu-color-hover: #b4151b;
 
 		// set colors and opacity according to
 		// whether or not it is active and if the user is hovering over it
-		color: contrast($menu-color);
+		color: $menu-text-color;
 		background-color: $menu-color;
 
 		&:hover,
@@ -68,13 +66,12 @@ $menu-color-hover: #b4151b;
 
 			&:hover,
 			&:focus {
-				color: contrast($menu-color);
+				color: $menu-text-color;
 				background-color: $menu-color;
 			}
 		}
 	}
 }
-
 
 .nav-primary {
 	.toggle {
@@ -137,6 +134,8 @@ $menu-color-hover: #b4151b;
 		// hide the menu
 		&:not(:checked)~div {
 			max-height: 0;
+			// don't show the menu initially
+			overflow: hidden;
 		}
 
 		// set max-height when menu is showing
@@ -168,7 +167,7 @@ $menu-color-hover: #b4151b;
 	// make sure the toggle has the same colors
 	// unaffected by shading
 	.sub-menu-toggle {
-		color: contrast($menu-color);
+		color: $menu-text-color;
 		background-color: $menu-color;
 	}
 }
