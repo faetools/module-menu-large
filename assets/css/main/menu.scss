@@ -130,7 +130,7 @@
 		// The input is hidden, only the label is visible
 		// NOTE: Whenever you hide something with display: none; or visibility: hidden; you make that content inaccessible by screen readers.
 		position: absolute;
-		left: -100vw;
+		left: -999vw;
 
 		// hide the menu
 		&:not(:checked)~div {
