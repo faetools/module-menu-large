@@ -22,6 +22,17 @@
 
 		// 		// make sure the arrow is in the right position
 		// 		position: relative;
+
+		// add some shade so the user can distinguis the menu items
+		&:not(:hover):not(:has(.active))::before {
+			// &:not(:hover):not(:has(.active))::before {
+			background: linear-gradient(to right, rgba(0, 0, 0, .65) 0%, transparent 100%);
+			content: "";
+			height: 100%;
+			opacity: .2;
+			position: absolute;
+			width: 5rem;
+		}
 	}
 
 	a,
@@ -54,79 +65,33 @@
 
 	// if the menu item does not have a description or is the language toggle
 	// we need to add a little bit more padding
-	a:not(:has(.menu-item-post)), label.menu-lang-toggle {
+	a:not(:has(.menu-item-post)),
+	label.menu-lang-toggle {
 		// original 3.2rem + font size 1.2rem + margin .5rem
 		padding-bottom: 4.9rem;
 	}
 
 	a {
-		.menu-item-post {
-			// make it show up now
-			display: block;
 
-			// a bit smaller
-			font-size: 1.2rem;
-			font-weight: 300;
-
-			// leave some space to the name of the menu entry
-			margin-top: .5rem;
-
-			// cut off any overflow
-			max-width: 16rem;
-			overflow: hidden;
-			text-overflow: ellipsis;
-			white-space: nowrap;
-		}
-
-
-		// menu item leading to the current page
-		&.active {
-			// 			opacity: 1;
-
-			&:hover,
-			&:focus {
-				// 				color: $menu-text-color;
-				// 				background-color: $menu-color;
-			}
+		// menu item leading to the current page or hover
+		&.active,
+		&.active:hover,
+		&:hover,
+		&:focus {
+			background-color: $menu-color-hover;
 		}
 	}
 }
 
 
 .nav-primary {
+
+	// only show the toggles on mobile
 	.toggle {
-		// 		// make the toggles look like buttons
-		// 		display: block;
-		// 		appearance: button;
-		// 		cursor: pointer;
-
-		// 		// adjust the text
-		// 		text-align: center;
-		// 		text-transform: uppercase;
-
-		// 		// grey outline when in focus
-		&:focus {
-			// 			outline: #ccc solid 1px;
-		}
-	}
-
-	.menu-toggle,
-	.sub-menu-toggle {
-		// only show the toggles on mobile
 		display: none;
 	}
 
-	.menu-lang-toggle {
-		// 		position: inherit;
-		// 		text-align: inherit;
-	}
-
 	input {
-		// 		// The input is hidden, only the label is visible
-		// 		// NOTE: Whenever you hide something with display: none; or visibility: hidden; you make that content inaccessible by screen readers.
-		// 		position: absolute;
-		// 		left: -100vw;
-
 
 		// always show the menu
 		// we need the same specificity as in main
@@ -148,15 +113,6 @@
 		// 	left: auto;
 		// 	position: relative;
 		// }
-
-		// 		// rotate the arrow if submenu is showing
-		&:checked+label.sub-menu-toggle>.fa-chevron-down {
-			// 			transform: rotate(180deg);
-
-			@media(prefers-reduced-motion:no-preference) {
-				// 				transition: transform .25s ease;
-			}
-		}
 	}
 
 	// TODO check how specific it needs to be
@@ -194,20 +150,38 @@
 	// 	position: relative;
 	// }
 
-	// 	// don't display the menu item description on mobile
+	// display the menu item description on desktop
 	.menu-item-post {
-		// 		display: none;
+		display: block;
+
+		// a bit smaller
+		font-size: 1.2rem;
+		font-weight: 300;
+
+		// leave some space to the name of the menu entry
+		margin-top: .5rem;
+
+		// cut off any overflow
+		max-width: 16rem;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 
-	// 	// make sure the toggle has the same colors
-	// 	// unaffected by shading
-	.sub-menu-toggle {
-		// 		color: $menu-text-color;
-		// 		background-color: $menu-color;
-	}
 }
 
 .sub-menu li {
 	// make sure submenus are showing up correctly
 	display: grid;
+
+	// define the item to separate from the other items
+	border: 1px solid $menu-border-color;
+
+	&:not(:first-child) {
+		border-top-width: 0;
+	}
+
+	a {
+		// background-color: $menu-color-hover !important;
+	}
 }
