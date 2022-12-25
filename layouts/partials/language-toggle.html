@@ -19,13 +19,15 @@
 		{{ range . }}
 
 		{{/* Render the other languages */}}
-		<a href="{{ .RelPermalink }}">
-			{{- with .Language.LanguageName }}
-			<span>{{- T . -}}</span>
-			{{ else }}
-				{{ errorf "languageName not defined for %s" .Language }}
-			{{ end -}}
-		</a>
+		<li>
+			<a href="{{ .RelPermalink }}">
+				{{- with .Language.LanguageName }}
+				<span>{{- T . -}}</span>
+				{{ else }}
+					{{ errorf "languageName not defined for %s" .Language }}
+				{{ end -}}
+			</a>
+		</li>
 
 		{{ end }}
 	</ul>

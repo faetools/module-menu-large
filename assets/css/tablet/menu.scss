@@ -1,3 +1,8 @@
+* {
+	box-sizing: border-box !important;
+	transition: opacity 4s ease-in-out !important; // TODO
+}
+
 .menu {
 
 	// expand the color over the whole row
@@ -25,7 +30,6 @@
 
 		// add some shade so the user can distinguis the menu items
 		&:not(:hover):not(:has(.active))::before {
-			// &:not(:hover):not(:has(.active))::before {
 			background: linear-gradient(to right, rgba(0, 0, 0, .65) 0%, transparent 100%);
 			content: "";
 			height: 100%;
@@ -74,6 +78,9 @@
 	a {
 
 		// menu item leading to the current page or hover
+		// TODO actually also if hovering over the list item
+		// like when exploring a sub-menu the menu item should still be
+		// in the hover color
 		&.active,
 		&.active:hover,
 		&:hover,
@@ -104,7 +111,11 @@
 		// just because the input was checked when the window was smaller
 		// now we need to show on hover
 		&~ul {
-			display: none;
+			left: -999vw;
+			opacity: 0;
+
+			// smooth transition
+			// transition: opacity .4s ease-in-out;
 		}
 
 		// show the submenu
@@ -125,8 +136,22 @@
 		display: block;
 		position: absolute;
 
-		// fixed width so that the sub-menus under this one align well
-		width: 20rem;
+		// make it show up
+		opacity: 1;
+		left: 0;
+
+		li {
+			a {
+				background-color: $menu-color-hover;
+				position: relative;
+				padding: 20px 30px;
+				font-weight: 700;
+
+				span {
+					opacity: 1;
+				}
+			}
+		}
 
 		&.depth-2 {
 			left: 20rem;
@@ -177,11 +202,24 @@
 	// define the item to separate from the other items
 	border: 1px solid $menu-border-color;
 
+	// don't have two borders on top
 	&:not(:first-child) {
 		border-top-width: 0;
 	}
 
 	a {
-		// background-color: $menu-color-hover !important;
+		background-color: $menu-color-hover;
+
+		// a bit smaller than the main menu
+		font-size: 1.4rem;
+
+		// fixed width so that the sub-menus under this one align well
+		width: 20rem;
+
+		&:hover,
+		&:focus {
+			// TODO find the right specificity
+			background-color: $menu-color !important;
+		}
 	}
 }
