@@ -1,12 +1,14 @@
 .menu {
 
 	@media(prefers-reduced-motion:no-preference) {
-		// make a smooth transition
+		// make a smooth transition when expanding menu
 		transition: max-height .35s ease;
 	}
 
+	// add a very faint shade
+	// draws some attention to the chevrons
 	&>ul {
-		background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.065) 100%);
+		background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, .065) 100%) $menu-color;
 	}
 
 	ul {
@@ -42,10 +44,9 @@
 		// menu-lang-toggle should not be uppercase
 		text-transform: initial;
 
-		// set colors and opacity according to
+		// set colors according to
 		// whether or not it is active and if the user is hovering over it
 		color: $menu-text-color;
-		background-color: $menu-color;
 
 		&:hover,
 		&:focus {
@@ -55,6 +56,7 @@
 	}
 
 	a {
+
 		// a bit transparent if not active or hover
 		&:not(.active):not(:hover)>span {
 			opacity: .8;
@@ -66,7 +68,7 @@
 			&:hover,
 			&:focus {
 				color: $menu-text-color;
-				background-color: $menu-color;
+				background-color: $menu-color-hover;
 			}
 		}
 	}
