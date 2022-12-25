@@ -1,9 +1,16 @@
 * {
-	box-sizing: border-box !important;
-	transition: opacity 4s ease-in-out !important; // TODO
+	box-sizing: border-box;
 }
 
+// TODO it still breaks when turning on toggle and then expanding to tablet
+
 .menu {
+
+	// make menu entries big now
+	a,
+	label.menu-lang-toggle {
+		padding: 3.2rem;
+	}
 
 	// expand the color over the whole row
 	&>ul {
@@ -17,17 +24,6 @@
 
 	li {
 
-		// 		// display: block;
-		// 		// text-align: left;
-		// 		// margin: 0;
-		// 		// padding-bottom: 0;
-
-		// 		// don't display the list marker
-		// 		list-style-type: none;
-
-		// 		// make sure the arrow is in the right position
-		// 		position: relative;
-
 		// add some shade so the user can distinguis the menu items
 		&:not(:hover):not(:has(.active))::before {
 			background: linear-gradient(to right, rgba(0, 0, 0, .65) 0%, transparent 100%);
@@ -36,34 +32,6 @@
 			opacity: .2;
 			position: absolute;
 			width: 5rem;
-		}
-	}
-
-	a,
-	label.menu-lang-toggle {
-		// make it big
-		padding: 3.2rem;
-
-		// 		// set colors and opacity according to
-		// 		// whether or not it is active and if the user is hovering over it
-		// 		color: $menu-text-color;
-
-		// 		// a bit transparent if not active or hover
-		// 		opacity: .8;
-
-		// 		// fill the box nicely
-		// 		display: block;
-		// 		padding: 12px;
-		// 		font-weight: 700;
-		// 		text-decoration: none;
-
-		// 		// menu-lang-toggle should not be uppercase
-		// 		text-transform: initial;
-
-		&:hover,
-		&:focus {
-			// 			color: contrast($menu-color-hover);
-			// 			background-color: $menu-color-hover;
 		}
 	}
 
@@ -88,6 +56,12 @@
 			background-color: $menu-color-hover;
 		}
 	}
+
+	// TODO
+	li:has(:hover) {
+		background-color: $menu-color-hover !important;
+
+	}
 }
 
 
@@ -111,19 +85,10 @@
 		// just because the input was checked when the window was smaller
 		// now we need to show on hover
 		&~ul {
+			// TODO smooth transition
 			left: -999vw;
 			opacity: 0;
-
-			// smooth transition
-			// transition: opacity .4s ease-in-out;
 		}
-
-		// show the submenu
-		// &:not(:checked)~ul {
-		// 	height: fit-content;
-		// 	left: auto;
-		// 	position: relative;
-		// }
 	}
 
 	// TODO check how specific it needs to be
@@ -153,27 +118,11 @@
 			}
 		}
 
+		// TODO can we do this differently?
 		&.depth-2 {
 			left: 20rem;
 		}
-
-		// TODO check how specific it needs to be
-
 	}
-
-	// use the full width of the text
-	// TODO check how specific it needs to be
-	// .menu ul.sub-menu span {
-	// 	display: block;
-	// 	width: max-content;
-	// }
-
-	// show the submenu
-	// &:not(:checked)~ul {
-	// 	height: fit-content;
-	// 	left: auto;
-	// 	position: relative;
-	// }
 
 	// display the menu item description on desktop
 	.menu-item-post {
@@ -195,31 +144,36 @@
 
 }
 
-.sub-menu li {
-	// make sure submenus are showing up correctly
-	display: grid;
+.sub-menu {
+	// TODO why is this not working?
+	transition: opacity 4s ease-in-out !important;
 
-	// define the item to separate from the other items
-	border: 1px solid $menu-border-color;
+	li {
+		// make sure submenus are showing up correctly
+		display: grid;
 
-	// don't have two borders on top
-	&:not(:first-child) {
-		border-top-width: 0;
-	}
+		// define the item to separate from the other items
+		border: 1px solid $menu-border-color;
 
-	a {
-		background-color: $menu-color-hover;
+		// don't have two borders on top
+		&:not(:first-child) {
+			border-top-width: 0;
+		}
 
-		// a bit smaller than the main menu
-		font-size: 1.4rem;
+		a {
+			background-color: $menu-color-hover;
 
-		// fixed width so that the sub-menus under this one align well
-		width: 20rem;
+			// a bit smaller than the main menu
+			font-size: 1.4rem;
 
-		&:hover,
-		&:focus {
-			// TODO find the right specificity
-			background-color: $menu-color !important;
+			// fixed width so that the sub-menus under this one align well
+			width: 20rem;
+
+			&:hover,
+			&:focus {
+				// TODO find the right specificity
+				background-color: $menu-color !important;
+			}
 		}
 	}
 }

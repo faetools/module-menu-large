@@ -8,10 +8,10 @@
 		href="{{ .Entry.URL }}"
 		>
 		<span>
-			{{ with .Entry.Pre }}
+			{{- with .Entry.Pre -}}
 				<span class="menu-item-pre">{{ . }}</span>
-			{{ end }}
-			{{- .Entry.Name }}
+			{{- end -}}
+			{{- .Entry.Name -}}
 		</span>
 
 		{{ with .Entry.Post }}
