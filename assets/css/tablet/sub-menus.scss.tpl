@@ -10,12 +10,21 @@
 		{{ $depth = $depth | math.Max 1 }}
 	{{ end }}
 
-	// create padding for submenus as deep as required
 	{{ range (seq $depth) }}
 	.sub-menu {
+
+		// create padding for submenus as deep as required
 		a {
 			padding-left: 1.2rem;;
 		}
+
+		{{ if ne $depth . }}
+		// shift each sub-submenu 20rem to the right
+		li:hover>.sub-menu,
+		.sub-menu:hover {
+			left: {{ mul . 20 }}rem;
+		}
+		{{ end }}
 	{{ end }}
 
 	// close the brackets
