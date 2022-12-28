@@ -1,10 +1,5 @@
 .menu {
 
-	// make menu entries big now
-	a,
-	label.menu-lang-toggle {
-		padding: 3.2rem;
-	}
 
 	ul {
 		// make sure submenus are showing up correctly
@@ -26,12 +21,18 @@
 			width: 5rem;
 		}
 
-		// add hover color over a menu entry
-		// when hovering over the menu item *or the submenu*
+		// add hover color to a menu entry
+		// when hovering over the submenu
 		&:hover,
 		&:focus {
 			background-color: $menu-color-hover;
 		}
+	}
+
+	// make menu entries big now
+	a,
+	label.menu-lang-toggle {
+		padding: 3.2rem;
 	}
 
 	// if the menu item does not have a description or is the language toggle
