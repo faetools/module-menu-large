@@ -84,9 +84,15 @@
 		// don't show the submenu
 		// just because the input was checked when the window was smaller
 		// now we need to show on hover
-		&~ul {
-			// TODO smooth transition
+		&~ul.sub-menu {
+			// smooth transition
 			opacity: 0;
+			transition: opacity 280ms ease-in-out;
+
+			// we need to overwrite .nav-primary input: not(:checked)~ul
+			// from main here for a smooth transition
+			display: block;
+
 
 			// remove it from view
 			left: -999vw;
@@ -146,13 +152,9 @@
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
-
 }
 
 .sub-menu {
-	// TODO why is this not working?
-	transition: opacity 4s ease-in-out !important;
-
 	li {
 		// make sure submenus are showing up correctly
 		display: grid;
