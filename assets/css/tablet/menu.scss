@@ -86,8 +86,13 @@
 		// now we need to show on hover
 		&~ul {
 			// TODO smooth transition
-			left: -999vw;
 			opacity: 0;
+
+			// remove it from view
+			left: -999vw;
+			// this is needed since position static does not work with left
+			// without it, it appears when we have checked a submenu while being in a small window
+			position: absolute;
 		}
 	}
 
