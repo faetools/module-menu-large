@@ -6,14 +6,12 @@
 		padding: 3.2rem;
 	}
 
-	// expand the color over the whole row
-	&>ul {
-		background-color: $menu-color;
-	}
-
-	// make sure submenus are showing up correctly
 	ul {
+		// make sure submenus are showing up correctly
 		display: flex;
+
+		// expand the color over the whole row
+		background-color: $menu-color;
 	}
 
 	li {
