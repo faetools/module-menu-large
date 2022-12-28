@@ -30,6 +30,18 @@
 
 		// make sure the arrow is in the right position
 		position: relative;
+
+		// a bit transparent if not active or hover
+		span {
+			opacity: .8;
+		}
+
+		a.active,
+		&:hover {
+			span {
+				opacity: 1;
+			}
+		}
 	}
 
 	a,
@@ -57,10 +69,7 @@
 
 	a {
 
-		// a bit transparent if not active or hover
-		&:not(.active):not(:hover)>span {
-			opacity: .8;
-		}
+
 
 		// menu item leading to the current page
 		&.active {
