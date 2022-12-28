@@ -24,7 +24,7 @@
 
 	li {
 
-		// add some shade so the user can distinguis the menu items
+		// add some shade so the user can distinguish the menu items
 		&:not(:hover):not(:has(.active))::before {
 			background: linear-gradient(to right, rgba(0, 0, 0, .65) 0%, transparent 100%);
 			content: "";
