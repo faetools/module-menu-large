@@ -46,11 +46,7 @@
 	a {
 
 		// menu item leading to the current page or hover
-		// TODO actually also if hovering over the list item
-		// like when exploring a sub-menu the menu item should still be
-		// in the hover color
 		&.active,
-		&.active:hover,
 		&:hover,
 		&:focus {
 			background-color: $menu-color-hover;
