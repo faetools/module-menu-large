@@ -11,5 +11,15 @@ languages:
     languageName: English
   de:
     languageName: German
+    params:
+      style:
+        menu: # green menu for German
+          color: green
+          colorHover: '#006400'
+          colorBorder: black
+          colortext: white # only needed if we are skipping PostCSS
 params:
   skipPostCSS: true
+  style:
+    menu:
+      colortext: white # only needed if we are skipping PostCSS

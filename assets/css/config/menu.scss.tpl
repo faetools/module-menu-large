@@ -1,8 +1,6 @@
-$menu-color: #940000;
-$menu-color-hover: #b4151b; // a big lighter than the menu color
-$menu-border-color: #930000;
-$menu-text-color: contrast($menu-color);
-
-{{ if site.Params.skippostcss }}
-$menu-text-color: white;
+{{ with site.Params.style.menu }}
+$menu-color: {{ .color }};
+$menu-color-hover: {{ .colorhover }};
+$menu-color-border: {{ .colorborder }};
+$menu-color-text: {{ .colortext | default "contrast($menu-color)" }};
 {{ end }}

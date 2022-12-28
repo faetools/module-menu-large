@@ -46,7 +46,7 @@
 
 		// set colors according to
 		// whether or not it is active and if the user is hovering over it
-		color: $menu-text-color;
+		color: $menu-color-text;
 
 		&:hover,
 		&:focus {
@@ -67,7 +67,7 @@
 
 			&:hover,
 			&:focus {
-				color: $menu-text-color;
+				color: $menu-color-text;
 				background-color: $menu-color-hover;
 			}
 		}
@@ -166,7 +166,7 @@
 	// make sure the toggle has the same colors
 	// unaffected by shading
 	.sub-menu-toggle {
-		color: $menu-text-color;
+		color: $menu-color-text;
 		background-color: $menu-color;
 	}
 }

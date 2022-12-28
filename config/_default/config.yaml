@@ -2,3 +2,9 @@ title: Module Menu
 module:
   imports:
     - path: github.com/faetools/font-font-awesome
+params:
+  style:
+    menu: # we are setting defaults, this can be overriden
+      color: '#940000'
+      colorHover: '#b4151b' # a big lighter than the menu color
+      colorBorder: '#930000' # dark shade of the color
