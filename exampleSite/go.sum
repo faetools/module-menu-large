@@ -1,4 +1,4 @@
 github.com/faetools/font-google-roboto v0.0.0-20221218181558-bdcc870d8f00 h1:d73aeMQJ6zx7nxdwoHBE3TE5thSF5VGkVtphh39AkiI=
 github.com/faetools/font-google-roboto v0.0.0-20221218181558-bdcc870d8f00/go.mod h1:K2lUDGymlYZuxQrSQoSqTyEAde1ER9kSUjdZTLq5QBs=
-github.com/faetools/module-css-bundler v0.0.0-20221224111651-eb81cd10ccda h1:KEN+vAnzL0en/Jlxof5ZfZTea394pImWSq2UCJC13ZU=
-github.com/faetools/module-css-bundler v0.0.0-20221224111651-eb81cd10ccda/go.mod h1:XNKyGFAYtrhXsY2jXa8rn6OWy4czdXCTL0TP+dz3qpM=
+github.com/faetools/module-css-bundler v0.0.0-20221228201744-f15920ca2fc9 h1:i9P7wPp3qsOce3eHVKU+mSrI4RQXxBOKREQGvxOs4xQ=
+github.com/faetools/module-css-bundler v0.0.0-20221228201744-f15920ca2fc9/go.mod h1:XNKyGFAYtrhXsY2jXa8rn6OWy4czdXCTL0TP+dz3qpM=
