@@ -43,7 +43,25 @@
 		padding-bottom: 4.9rem;
 	}
 
+	// correctly size and position submenu items
+	.sub-menu a {
+		padding: 20px 30px;
+		position: relative;
+		box-sizing: border-box;
+	}
 
+	// keep open the submenu below the entry
+	// and also the submenu itself when hovering over it
+	li:hover>.sub-menu,
+	.sub-menu:hover {
+		// show the submenu close to the containing menu
+		display: block;
+		position: absolute;
+
+		// make it show up
+		opacity: 1;
+		left: 0;
+	}
 }
 
 
@@ -84,39 +102,8 @@
 		}
 	}
 
-	// TODO check how specific it needs to be
-	// keep open the submenu below the entry
-	// and also the submenu itself when hovering over it
-	// (we just need to be specific)
-	.menu li:hover>ul.sub-menu,
-	.menu a~ul.sub-menu:hover {
-		// show the submenu close to the containing menu
-		display: block;
-		position: absolute;
 
-		// make it show up
-		opacity: 1;
-		left: 0;
 
-		li {
-			a {
-				background-color: $menu-color-hover;
-				position: relative;
-				box-sizing: border-box;
-				padding: 20px 30px;
-				font-weight: 700;
-
-				span {
-					opacity: 1;
-				}
-			}
-		}
-
-		// TODO can we do this differently?
-		&.depth-2 {
-			left: 20rem;
-		}
-	}
 
 	// display the menu item description on desktop
 	.menu-item-post {
