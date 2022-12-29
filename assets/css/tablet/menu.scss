@@ -102,9 +102,6 @@
 		}
 	}
 
-
-
-
 	// display the menu item description on desktop
 	.menu-item-post {
 		display: block;
@@ -136,21 +133,20 @@
 		&:not(:first-child) {
 			border-top-width: 0;
 		}
+	}
 
-		a {
-			background-color: $menu-color-hover;
+	a {
+		// a bit smaller than the main menu
+		font-size: 1.4rem;
 
-			// a bit smaller than the main menu
-			font-size: 1.4rem;
+		// fixed width so that the sub-menus under this one align well
+		width: 20rem;
 
-			// fixed width so that the sub-menus under this one align well
-			width: 20rem;
+		// flip default and hover colors
+		background-color: $menu-color-hover;
 
-			&:hover,
-			&:focus {
-				// TODO find the right specificity
-				background-color: $menu-color !important;
-			}
+		&:hover {
+			background-color: $menu-color;
 		}
 	}
 }
