@@ -36,7 +36,7 @@
 			opacity: .8;
 		}
 
-		a.active,
+		&.active,
 		&:hover {
 			span {
 				opacity: 1;
@@ -64,21 +64,6 @@
 		&:focus {
 			color: contrast($menu-color-hover);
 			background-color: $menu-color-hover;
-		}
-	}
-
-	a {
-
-
-
-		// menu item leading to the current page
-		&.active {
-
-			&:hover,
-			&:focus {
-				color: $menu-color-text;
-				background-color: $menu-color-hover;
-			}
 		}
 	}
 }
