@@ -12,7 +12,7 @@
 	li {
 
 		// add some shade so the user can distinguish the menu items
-		&:not(:hover):not(:has(.active))::before {
+		&:not(:hover):not(.active)::before {
 			background: linear-gradient(to right, rgba(0, 0, 0, .65) 0%, transparent 100%);
 			content: "";
 			height: 100%;
@@ -22,9 +22,9 @@
 		}
 
 		// add hover color to a menu entry
-		// when hovering over the submenu
-		&:hover,
-		&:focus {
+		// when hovering over the submenu or it is active
+		&.active,
+		&:hover {
 			background-color: $menu-color-hover;
 		}
 	}
