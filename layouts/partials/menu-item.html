@@ -1,12 +1,14 @@
-<li {{ if .HasChildren }}class="menu-item-has-children"{{ end }}>
-	{{/* Render the menu item */}}
-	<a
-		{{ if .Page.IsMenuCurrent .Menu .Entry }}
-			class="active"
-		{{ end }}
+{{ $class := slice }}
+{{ if .HasChildren }}
+	{{ $class = $class | append "menu-item-has-children" }}
+{{ end }}
+{{ if .Page.IsMenuCurrent .Menu .Entry }}
+	{{ $class = $class | append "active" }}
+{{ end }}
 
-		href="{{ .Entry.URL }}"
-		>
+<li {{ with $class }}class="{{ delimit . " " }}"{{ end }}>
+	{{/* Render the menu item */}}
+	<a href="{{ .Entry.URL }}">
 		<span>
 			{{- with .Entry.Pre -}}
 				<span class="menu-item-pre">{{ . }}</span>
@@ -32,13 +34,12 @@
 		<span class="sr-only">Submenu</span>
 	</label>
 
-	<ul class="sub-menu depth-{{ $.Depth }}">
+	<ul class="sub-menu">
 		{{ range . }}
 			{{ partial "menu-item" (dict
 				"Page" $.Page
 				"Entry" .
 				"Menu" $.Menu
-				"Depth" (add 1 $.Depth)
 			) }}
 		{{ end }}
 	</ul>
