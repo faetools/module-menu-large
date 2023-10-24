@@ -17,9 +17,9 @@ languages:
           color: green
           colorHover: '#006400'
           colorBorder: black
-          colortext: white # only needed if we are skipping PostCSS
+          colorText: white # only needed if we are skipping PostCSS
 params:
   skipPostCSS: true
   style:
     menu:
-      colortext: white # only needed if we are skipping PostCSS
+      colorText: white # only needed if we are skipping PostCSS
