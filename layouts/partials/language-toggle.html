@@ -8,10 +8,10 @@
 		for="menu-lang-toggle"
 		aria-label="Toggle navigation">
 		<i class="fa-solid fa-language"></i>
-		{{- with $.Language.LanguageName }}
+		{{- with $.Language.Params.LanguageName }}
 			<span>{{- T . -}}</span>
 		{{ else }}
-			{{ errorf "languageName not defined for %s" .Language }}
+			{{ errorf "languageName not defined for %s" $.Language }}
 		{{ end -}}
 	</label>
 
@@ -21,7 +21,7 @@
 		{{/* Render the other languages */}}
 		<li>
 			<a href="{{ .RelPermalink }}">
-				{{- with .Language.LanguageName }}
+				{{- with .Language.Params.LanguageName }}
 				<span>{{- T . -}}</span>
 				{{ else }}
 					{{ errorf "languageName not defined for %s" .Language }}
@@ -35,7 +35,7 @@
 
 	<a>
 		<i class="fa-solid fa-language"></i>
-		{{- with $.Language.LanguageName }}
+		{{- with $.Language.Params.LanguageName }}
 			<span>{{- T . -}}</span>
 		{{ else }}
 			{{ errorf "languageName not defined for %s" .Language }}
