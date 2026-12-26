@@ -1,3 +1,9 @@
+{{- /*
+menu renders the site's main menu as the page's primary navigation, ending in
+the language toggle, behind a checkbox that opens it on small screens.
+
+. page.Page
+*/ -}}
 
 <nav class="nav-primary">
 
@@ -7,7 +13,8 @@
 		for="menu-toggler"
 		aria-label="Toggle navigation">
 		{{/* hamburger icon  */}}
-		<i class="fa-solid fa-bars"></i>Menu</label>
+		<i class="fa-solid fa-bars"></i>Menu
+	</label>
 
 	<div class="menu">
 		{{ $currentPage := . }}

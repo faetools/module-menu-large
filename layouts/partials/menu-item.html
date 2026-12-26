@@ -1,5 +1,14 @@
+{{- /*
+menu-item renders an entry of the menu named Menu as a list item linking its
+URL, its name between its Pre and its Post, marked active where it is Page's
+current entry, and its children in a submenu that a checkbox toggles.
+
+Page  page.Page
+Entry *navigation.MenuEntry
+Menu  string
+*/ -}}
 {{ $class := slice }}
-{{ if .HasChildren }}
+{{ if .Entry.HasChildren }}
 	{{ $class = $class | append "menu-item-has-children" }}
 {{ end }}
 {{ if .Page.IsMenuCurrent .Menu .Entry }}

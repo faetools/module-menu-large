@@ -1,3 +1,10 @@
+{{- /*
+menu-entry-depth returns how many levels of submenus a menu entry has below
+it: 0 for an entry without children.
+
+. *navigation.MenuEntry
+returns int
+*/ -}}
 
 {{ $maxdepth := 0 }}
 {{ range .Children }}

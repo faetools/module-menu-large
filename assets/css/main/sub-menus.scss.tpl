@@ -6,7 +6,7 @@
 
 	// if it is multilingual, we have a depth of at least 1
 	// for the language toggle
-	{{ if site.IsMultiLingual }}
+	{{ if hugo.IsMultilingual }}
 		{{ $depth = $depth | math.Max 1 }}
 	{{ end }}
 

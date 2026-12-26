@@ -1,4 +1,12 @@
-{{ if .Site.IsMultiLingual }}
+{{- /*
+language-toggle renders, on a multilingual site, the menu item of the page's
+language, labelled with the language's label translated, and a submenu
+linking the page's translations, each labelled the same way. It fails on a
+language without a label.
+
+. page.Page
+*/ -}}
+{{ if hugo.IsMultilingual }}
 
 <li {{ if .IsTranslated }}class="menu-item-has-children"{{ end }}>
 	{{ with .Translations }}
@@ -8,10 +16,10 @@
 		for="menu-lang-toggle"
 		aria-label="Toggle navigation">
 		<i class="fa-solid fa-language"></i>
-		{{- with $.Language.Params.LanguageName }}
+		{{- with $.Language.Label }}
 			<span>{{- T . -}}</span>
 		{{ else }}
-			{{ errorf "languageName not defined for %s" $.Language }}
+			{{ errorf "the language %s has no label" $.Language }}
 		{{ end -}}
 	</label>
 
@@ -21,10 +29,10 @@
 		{{/* Render the other languages */}}
 		<li>
 			<a href="{{ .RelPermalink }}">
-				{{- with .Language.Params.LanguageName }}
+				{{- with .Language.Label }}
 				<span>{{- T . -}}</span>
 				{{ else }}
-					{{ errorf "languageName not defined for %s" .Language }}
+					{{ errorf "the language %s has no label" .Language }}
 				{{ end -}}
 			</a>
 		</li>
@@ -35,10 +43,10 @@
 
 	<a>
 		<i class="fa-solid fa-language"></i>
-		{{- with $.Language.Params.LanguageName }}
+		{{- with $.Language.Label }}
 			<span>{{- T . -}}</span>
 		{{ else }}
-			{{ errorf "languageName not defined for %s" .Language }}
+			{{ errorf "the language %s has no label" .Language }}
 		{{ end -}}
 	</a>
 
