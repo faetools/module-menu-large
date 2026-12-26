@@ -1,2 +1,6 @@
 github.com/faetools/font-font-awesome v0.0.0-20221221235405-aa8dc1705322 h1:cVV1KoRpgCHo1nq9Wo3zBsp7Qi2/QHhC7Ex1Ra+YcSI=
 github.com/faetools/font-font-awesome v0.0.0-20221221235405-aa8dc1705322/go.mod h1:z1ChBEFgFfKdKtW0Q/HlP0Dr6oNj+b2q0WaxQ1oZhsA=
+github.com/faetools/font-font-awesome v0.0.0-20261226150438-2f0073715ca1 h1:rDsDbW8mYrFOEHWlxHL0UdaKajFBcMr2wmJbtCV7FLg=
+github.com/faetools/font-font-awesome v0.0.0-20261226150438-2f0073715ca1/go.mod h1:f7SyTHCEbOtO8QprYG1tsSqA27mtcqvMrFNQ/5kXWX8=
+github.com/faetools/module-css-bundler v0.0.0-20261226171737-1449bdb7b6ad h1:Pcr7dEcQcK7ApKz3nbunnplRduQNMtBHXf6fQnFQupw=
+github.com/faetools/module-css-bundler v0.0.0-20261226171737-1449bdb7b6ad/go.mod h1:s9OrrawpPkbr1nt36aj04ws48Bmq49mPayboQZjnyvQ=
