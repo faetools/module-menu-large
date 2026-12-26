@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>The Home Page on Module Menu Large</title>
+		<link>https://example.org/</link>
+		<description>Recent content in The Home Page on Module Menu Large</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+			<atom:link href="https://example.org/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title></title>
+				<link>https://example.org/another-submenu/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://example.org/another-submenu/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title></title>
+				<link>https://example.org/another-subsubmenu/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://example.org/another-subsubmenu/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title></title>
+				<link>https://example.org/contact/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://example.org/contact/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title></title>
+				<link>https://example.org/how-to-learn-german/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://example.org/how-to-learn-german/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title></title>
+				<link>https://example.org/start/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://example.org/start/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title></title>
+				<link>https://example.org/submenu/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://example.org/submenu/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title></title>
+				<link>https://example.org/subsubmenu/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://example.org/subsubmenu/</guid>
+				<description></description>
+			</item>
+	</channel>
+</rss>
