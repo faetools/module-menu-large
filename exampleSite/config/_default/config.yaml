@@ -8,18 +8,12 @@ build:
   writeStats: true
 languages:
   en:
-    languageName: English
+    label: English
   de:
-    languageName: German
+    label: German
     params:
       style:
         menu: # green menu for German
           color: green
           colorHover: '#006400'
           colorBorder: black
-          colorText: white # only needed if we are skipping PostCSS
-params:
-  skipPostCSS: true
-  style:
-    menu:
-      colorText: white # only needed if we are skipping PostCSS
