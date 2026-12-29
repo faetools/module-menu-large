@@ -1,6 +1,6 @@
 github.com/faetools/font-font-awesome v0.0.0-20261229204809-929ce8511f63 h1:HMZD6NOAQqlNdQzw+CmU5OpOXI/f8/VOWplN6q3rsLE=
 github.com/faetools/font-font-awesome v0.0.0-20261229204809-929ce8511f63/go.mod h1:VL76mzVkq1+csRyMvP4jQPkrdnyAU1hsIluogQzl+hk=
-github.com/faetools/font-google-roboto v0.0.0-20261229204625-7aa0082aff8d h1:INlYFnpOFNvVumtAn8IAp5Vb8GxIIPgHCv0+8uBiILc=
-github.com/faetools/font-google-roboto v0.0.0-20261229204625-7aa0082aff8d/go.mod h1:K2lUDGymlYZuxQrSQoSqTyEAde1ER9kSUjdZTLq5QBs=
+github.com/faetools/font-google-roboto v0.0.0-20261229213358-bc3b9665c2dd h1:WuCYukcaRURssj8BSXEN1gchGhBwehJcoYXdzyYI/Nw=
+github.com/faetools/font-google-roboto v0.0.0-20261229213358-bc3b9665c2dd/go.mod h1:K2lUDGymlYZuxQrSQoSqTyEAde1ER9kSUjdZTLq5QBs=
 github.com/faetools/module-css-bundler v0.0.0-20261229204618-28348f3e8699 h1:nFo0c5WgPR7us231vKUpPX3s6mIicOfSrsrrTydRylI=
 github.com/faetools/module-css-bundler v0.0.0-20261229204618-28348f3e8699/go.mod h1:s9OrrawpPkbr1nt36aj04ws48Bmq49mPayboQZjnyvQ=
