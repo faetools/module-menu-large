@@ -1,7 +1,9 @@
 {
+	"description": "Hugo module for the main menu of a site: menus below menus, a switch between languages, and a button that opens it on phones.",
 	"coverage": 100,
 	"devtoolVersion": "v0.0.0-20261231171411-6e3309401186",
 	"kind": "hugo",
+	"reviewed": "2027-01-02T02:56:35Z",
 	"tools": {
 		"gotmplfmt": "v0.5.0",
 		"hugo": "v0.174.0",
